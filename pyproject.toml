@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ghpython_componentizer"
+dynamic = ["version"]
+description = "Build Grasshopper .ghuser components out of plain Python source bundles"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Gonzalo Casas" },
+    { name = "Andrea Settimi" },
+    { name = "Chen Kasirer" },
+    { name = "Rafael Pastrana" },
+    { name = "Sam Wilcock" },
+]
+maintainers = [{ name = "compas-dev", email = "info@compas.dev" }]
+keywords = ["grasshopper", "rhino", "ghuser", "ghpython", "compas"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+]
+dependencies = ["pythonnet>=3.0.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/compas-dev/ghpython_componentizer"
+Repository = "https://github.com/compas-dev/ghpython_componentizer"
+Issues = "https://github.com/compas-dev/ghpython_componentizer/issues"
+
+[project.scripts]
+ghpython-componentizer = "ghpython_componentizer.cli:main"
+
+[tool.hatch.version]
+path = "src/ghpython_componentizer/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ghpython_componentizer"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 179
+indent-width = 4
+target-version = "py39"
+# Component code runs inside Grasshopper, with implicit globals and Rhino-only imports.
+extend-exclude = ["examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["I001"]
+"tests/*" = ["I001"]
+"tasks.py" = ["I001"]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+known-first-party = [
+    "ghpython_componentizer",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 179
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
