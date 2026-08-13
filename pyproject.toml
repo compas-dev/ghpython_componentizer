@@ -34,7 +34,7 @@ classifiers = [
 dependencies = ["pythonnet>=3.0.3"]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0", "ruff>=0.5"]
+dev = ["pytest>=7.0", "ruff>=0.5", "build>=1.0", "bump-my-version>=0.20"]
 
 [project.urls]
 Homepage = "https://github.com/compas-dev/ghpython_componentizer"
@@ -51,7 +51,26 @@ path = "src/ghpython_componentizer/__init__.py"
 packages = ["src/ghpython_componentizer"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "README.md", "LICENSE"]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.bumpversion]
+current_version = "0.1.0"
+message = "Bump version to {new_version}"
+commit = true
+tag = true
+tag_name = "v{new_version}"
+
+[[tool.bumpversion.files]]
+filename = "src/ghpython_componentizer/__init__.py"
+search = "{current_version}"
+replace = "{new_version}"
+
+# Turns the `Unreleased` heading into the released one. The release-pr action
+# adds the next `Unreleased` section back on top.
+[[tool.bumpversion.files]]
+filename = "CHANGELOG.md"
+search = "Unreleased"
+replace = "[{new_version}] {now:%Y-%m-%d}"
 
 [tool.ruff]
 line-length = 179
