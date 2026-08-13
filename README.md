@@ -239,7 +239,15 @@ ruff check .
 ruff format .
 ```
 
-The test suite covers the parts that do not require a .NET runtime, so it runs on any platform.
+Most of the test suite covers the parts that do not require a .NET runtime, so it runs on any
+platform. The tests marked `dotnet` build the [examples](examples/cpy) into actual components and
+read them back, and skip themselves when there is no runtime to do it with:
+
+```bash
+pytest -m "not dotnet"    # unit tests only
+pytest -m dotnet          # build the example components
+```
+
 Linting and formatting follow the same [ruff](https://docs.astral.sh/ruff/) rules as the other
 COMPAS packages, configured in `pyproject.toml`.
 

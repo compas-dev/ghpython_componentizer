@@ -91,8 +91,10 @@ def test_validate_source_bundle_rejects_invalid_exposure(make_bundle):
         validate_source_bundle(bundle)
 
 
-def test_discover_source_bundles(tmp_path):
-    for name in ("B_Component", "A_Component", "__pycache__", ".hidden"):
+def test_discover_source_bundles(make_bundle, tmp_path):
+    for name in ("B_Component", "A_Component"):
+        make_bundle(name=name)
+    for name in ("__pycache__", ".hidden"):
         (tmp_path / name).mkdir()
     (tmp_path / "README.md").write_text("not a bundle")
 
@@ -104,3 +106,19 @@ def test_discover_source_bundles_finds_valid_bundles(make_bundle, tmp_path):
 
     assert discover_source_bundles(str(tmp_path)) == ["Test_Component"]
     validate_source_bundle(str(tmp_path / "Test_Component"))
+
+
+def test_discover_source_bundles_skips_a_target_folder(make_bundle, tmp_path):
+    make_bundle(name="Test_Component")
+    (tmp_path / "ghuser").mkdir()
+    (tmp_path / "ghuser" / "Test_Component.ghuser").write_bytes(b"a built component")
+
+    assert discover_source_bundles(str(tmp_path)) == ["Test_Component"]
+
+
+def test_discover_source_bundles_keeps_incomplete_bundles(make_bundle, tmp_path):
+    make_bundle(name="Test_Component", files=("code", "metadata"))
+
+    assert discover_source_bundles(str(tmp_path)) == ["Test_Component"]
+    with pytest.raises(ValueError, match="icon missing"):
+        validate_source_bundle(str(tmp_path / "Test_Component"))

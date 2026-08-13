@@ -23,9 +23,24 @@ TEMPLATE_GHUSER_NAME = re.compile("{{ghuser_name}}")
 
 IGNORED_DIRS = ("__pycache__", ".git")
 
+BUNDLE_FILES = ("code.py", "icon.png", "metadata.json")
+
+
+def _looks_like_bundle(path):
+    """Tell a source bundle from any other folder that happens to be around.
+
+    A folder holding none of the bundle files is not a bundle at all, typically
+    a build target sitting inside the source directory. One holding only some of
+    them is an incomplete bundle, which :func:`validate_source_bundle` reports.
+    """
+    return any(os.path.exists(os.path.join(path, name)) for name in BUNDLE_FILES)
+
 
 def discover_source_bundles(sourcedir):
     """List the names of all component bundles found in a source directory.
+
+    Folders that contain none of ``code.py``, ``icon.png`` and ``metadata.json``
+    are not bundles, and are left out.
 
     Parameters
     ----------
@@ -37,7 +52,11 @@ def discover_source_bundles(sourcedir):
     list of str
         Bundle folder names, sorted alphabetically.
     """
-    return sorted(d for d in os.listdir(sourcedir) if os.path.isdir(os.path.join(sourcedir, d)) and d not in IGNORED_DIRS and not d.startswith("."))
+    return sorted(
+        d
+        for d in os.listdir(sourcedir)
+        if os.path.isdir(os.path.join(sourcedir, d)) and d not in IGNORED_DIRS and not d.startswith(".") and _looks_like_bundle(os.path.join(sourcedir, d))
+    )
 
 
 def validate_source_bundle(source):

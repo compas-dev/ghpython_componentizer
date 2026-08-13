@@ -21,6 +21,8 @@ def macos(monkeypatch):
 @pytest.fixture
 def not_macos(monkeypatch):
     monkeypatch.setattr(runtime.platform, "system", lambda: "Windows")
+    # Anything that loaded the .NET runtime before may have selected mono.
+    monkeypatch.delenv("PYTHONNET_RUNTIME", raising=False)
     monkeypatch.setattr(runtime, "_drawing_checked", False)
 
 
