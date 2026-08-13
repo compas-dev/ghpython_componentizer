@@ -54,7 +54,7 @@ packages = ["src/ghpython_componentizer"]
 include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [tool.bumpversion]
-current_version = "0.0.0"
+current_version = "0.1.0"
 message = "Bump version to {new_version}"
 commit = true
 tag = true
