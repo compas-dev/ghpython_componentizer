@@ -12,7 +12,7 @@ The names backed by .NET (:func:`build_components` and
 package remains usable on machines without a .NET runtime.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.0.0"
 
 from typing import TYPE_CHECKING
 
