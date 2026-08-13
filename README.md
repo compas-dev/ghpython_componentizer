@@ -243,6 +243,21 @@ The test suite covers the parts that do not require a .NET runtime, so it runs o
 Linting and formatting follow the same [ruff](https://docs.astral.sh/ruff/) rules as the other
 COMPAS packages, configured in `pyproject.toml`.
 
+## Releasing
+
+Releases are prepared and published by pull request, with the shared
+[compas-actions](https://github.com/compas-dev/compas-actions).
+
+1. Describe the changes under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md), as they are merged.
+1. Run the *prepare release* workflow from the Actions tab, choosing `patch`, `minor` or `major`.
+   It bumps the version, closes the changelog section and opens a `release/vX.Y.Z` pull request.
+1. Review and merge that pull request.
+
+Merging it runs the *release* workflow: it builds the distributions, publishes them to PyPI through
+[trusted publishing](https://docs.pypi.org/trusted-publishers/) and creates the tagged GitHub
+release, with the changelog section as release notes. No API token is involved: PyPI needs a
+publisher configured for this repository, the `release.yml` workflow and the `pypi` environment.
+
 ## License
 
 This package is maintained by Gramazio Kohler Research [@gramaziokohler](https://github.com/gramaziokohler)
