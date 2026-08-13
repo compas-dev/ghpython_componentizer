@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+### Removed
+
+
+## [0.1.1] 2026-08-13
+
+### Added
+
+### Changed
+
 * Changed `discover_source_bundles` to skip folders that contain none of `code.py`, `icon.png` and `metadata.json`, so a build target inside the source directory no longer breaks the build.
 
 ### Removed
