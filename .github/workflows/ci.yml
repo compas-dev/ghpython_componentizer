@@ -13,14 +13,13 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: compas-dev/compas-actions/setup-python@v1
         with:
           python-version: "3.12"
-
-      - name: Install
-        run: pip install -e ".[dev]"
 
       - name: Lint
         run: |
@@ -37,14 +36,13 @@ jobs:
         python: ["3.9", "3.12"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: compas-dev/compas-actions/setup-python@v1
         with:
           python-version: ${{ matrix.python }}
-
-      - name: Install
-        run: pip install -e ".[dev]"
 
       - name: Test
         run: pytest -m "not dotnet"
@@ -64,18 +62,17 @@ jobs:
       GHPYTHON_COMPONENTIZER_REQUIRE_DOTNET: "1"
 
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
         with:
-          python-version: "3.12"
+          persist-credentials: false
 
       - name: Install Mono and libgdiplus
         if: runner.os == 'macOS'
         run: brew install mono mono-libgdiplus
 
-      - name: Install
-        run: pip install -e ".[dev]"
+      - uses: compas-dev/compas-actions/setup-python@v1
+        with:
+          python-version: "3.12"
 
       - name: Build the example components
         run: pytest -m dotnet -v

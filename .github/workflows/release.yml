@@ -17,7 +17,7 @@ jobs:
       version: ${{ steps.release.outputs.version }}
       tag: ${{ steps.release.outputs.tag }}
     steps:
-      - uses: compas-dev/compas-actions/release-check@main
+      - uses: compas-dev/compas-actions/release-check@v1
         id: release
 
   prepare:
@@ -25,7 +25,7 @@ jobs:
     if: needs.release.outputs.is-release == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: compas-dev/compas-actions/prepare-release@main
+      - uses: compas-dev/compas-actions/prepare-release@v1
         with:
           python-version: "3.12"
           management-tool: uv
@@ -57,7 +57,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: compas-dev/compas-actions/github-release@main
+      - uses: compas-dev/compas-actions/github-release@v1
         with:
           github-token: ${{ github.token }}
           tag-name: ${{ needs.release.outputs.tag }}
